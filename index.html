@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>B1 Reading Part 1 - Luyện Đọc Biển Báo & Tin Nhắn</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Font chữ Inter hiện đại -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fdf2f7;
+  --bg-grad: linear-gradient(180deg, #ffe6f0 0%, #fdf2f7 260px);
+  --card: #ffffff;
+  --card-hover: #fff8fb;
+  --tx: #23111a;
+  --sub: #7a5868;
+  --pink: #e62e6b;
+  --pink-hover: #cc225a;
+  --pink2: #ffe0ec;
+  --pink3: #fff0f6;
+  --line: #f3d5e2;
+  --ok: #169c5d;
+  --okbg: #e3f9ee;
+  --no: #dc3545;
+  --nobg: #fde7e9;
+  --shadow: 0 8px 24px -6px rgba(180, 40, 95, 0.08), 0 2px 6px -1px rgba(180, 40, 95, 0.04);
+  --shadow-sm: 0 2px 8px rgba(180, 40, 95, 0.06);
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #150b10;
+    --bg-grad: linear-gradient(180deg, #29131e 0%, #150b10 260px);
+    --card: #22131b;
+    --card-hover: #2b1822;
+    --tx: #fbeaf2;
+    --sub: #b38d9f;
+    --pink: #ff5790;
+    --pink-hover: #ff70a0;
+    --pink2: #3d1d2c;
+    --pink3: #2d1621;
+    --line: #361d29;
+    --ok: #2ecc83;
+    --okbg: #143627;
+    --no: #ff6b78;
+    --nobg: #3d1b20;
+    --shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.45);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #150b10;
+  --bg-grad: linear-gradient(180deg, #29131e 0%, #150b10 260px);
+  --card: #22131b;
+  --card-hover: #2b1822;
+  --tx: #fbeaf2;
+  --sub: #b38d9f;
+  --pink: #ff5790;
+  --pink-hover: #ff70a0;
+  --pink2: #3d1d2c;
+  --pink3: #2d1621;
+  --line: #361d29;
+  --ok: #2ecc83;
+  --okbg: #143627;
+  --no: #ff6b78;
+  --nobg: #3d1b20;
+  --shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+html {
+  height: 100%;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  background-image: var(--bg-grad);
+  background-repeat: no-repeat;
+  color: var(--tx);
+  font: 16px/1.5 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 16px 18px 48px;
+}
+
+/* Header & Title */
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 4px;
+}
+
+h1 {
+  font-size: 29px;
+  letter-spacing: -0.7px;
+  margin: 0;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--tx) 30%, var(--pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.theme-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--tx);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s, background 0.2s;
+  font-size: 18px;
+}
+.theme-btn:active {
+  transform: scale(0.92);
+}
+
+.sub {
+  color: var(--sub);
+  font-size: 14.5px;
+  margin: 2px 0 18px;
+}
+
+/* Hero Card */
+.hero {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.ring {
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  margin: 20px auto;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--pink) calc(var(--p) * 1%), var(--pink2) 0);
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.04);
+}
+.ring div {
+  width: 114px;
+  height: 114px;
+  border-radius: 50%;
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--tx);
+}
+
+.hero .ring {
+  width: 84px;
+  height: 84px;
+  margin: 0;
+  flex: none;
+}
+.hero .ring div {
+  width: 64px;
+  height: 64px;
+  font-size: 19px;
+}
+.hero b {
+  font-size: 17px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 4px;
+}
+.hero small {
+  display: block;
+  color: var(--sub);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.goal {
+  height: 7px;
+  border-radius: 7px;
+  background: var(--pink2);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.goal i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink), #ff7aa8);
+  border-radius: 7px;
+  transition: width 0.4s ease;
+}
+
+/* Group & Rows */
+.gt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--tx);
+  margin: 22px 6px 8px;
+  font-weight: 700;
+}
+.gt span:last-child {
+  color: var(--pink);
+  font-size: 13px;
+  background: var(--pink2);
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+
+.mb {
+  height: 6px;
+  border-radius: 6px;
+  background: var(--pink2);
+  margin: 0 6px 10px;
+  overflow: hidden;
+}
+.mb i {
+  display: block;
+  height: 100%;
+  background: var(--pink);
+  border-radius: 6px;
+  transition: width 0.4s ease;
+}
+
+.group {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.15s;
+}
+.row:last-child {
+  border-bottom: 0;
+}
+.row:hover {
+  background: var(--card-hover);
+}
+.row:active {
+  background: var(--pink2);
+}
+
+.ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--pink), #ff6b9d);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 15px;
+  flex: none;
+  box-shadow: 0 3px 8px rgba(230, 46, 107, 0.25);
+}
+.ico.done {
+  background: linear-gradient(135deg, var(--ok), #2cd484);
+  box-shadow: 0 3px 8px rgba(22, 156, 93, 0.25);
+}
+
+.row b {
+  display: block;
+  font-weight: 600;
+  font-size: 15.5px;
+}
+.row small {
+  color: var(--sub);
+  font-size: 13.5px;
+}
+.row .n {
+  margin-left: auto;
+  color: var(--sub);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.pill {
+  background: var(--pink2);
+  color: var(--pink);
+  font-weight: 700;
+  font-size: 12.5px;
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+.pill.ok {
+  background: var(--okbg);
+  color: var(--ok);
+}
+.chev {
+  color: var(--sub);
+  font-size: 18px;
+  margin-left: 4px;
+}
+
+/* Quiz Top Bar */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 16px;
+}
+.back {
+  border: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--pink);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s;
+}
+.back:active {
+  transform: scale(0.95);
+}
+.bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--pink2);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--pink), #ff7aa8);
+  border-radius: 8px;
+  transition: width 0.35s ease;
+}
+.cnt {
+  color: var(--sub);
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Question Card */
+.tag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--pink2);
+  color: var(--pink);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.type-badge {
+  font-size: 12.5px;
+  color: var(--sub);
+  font-weight: 600;
+}
+
+.q {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.q h2 {
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 14px 0 0;
+  font-weight: 700;
+  color: var(--sub);
+}
+
+/* Visual Sign / Message / Email / Notice Frames for Part 1 */
+.card-frame {
+  border-radius: 16px;
+  padding: 16px 18px;
+  position: relative;
+  line-height: 1.55;
+  font-size: 15.5px;
+}
+.frame-sms {
+  background: var(--pink3);
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  padding: 18px 20px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.03);
+}
+.frame-sms::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 4px;
+  background: var(--line);
+  border-radius: 4px;
+  margin: 0 auto 12px;
+}
+.frame-sms::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  margin: 12px auto 0;
+}
+.frame-email {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 0;
+}
+.email-bar {
+  background: var(--pink2);
+  color: var(--pink);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.email-meta {
+  padding: 10px 14px;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13.5px;
+  color: var(--sub);
+  background: var(--pink3);
+}
+.email-meta div {
+  margin: 2px 0;
+}
+.email-meta b {
+  color: var(--tx);
+  display: inline-block;
+  width: 48px;
+}
+.email-body {
+  padding: 14px;
+  white-space: pre-line;
+}
+.frame-sign {
+  background: #23171d;
+  color: #fff6fa;
+  border: 2px solid #472c39;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  white-space: pre-line;
+  padding: 18px 16px;
+}
+.frame-notice {
+  background: var(--pink3);
+  border: 1.5px dashed var(--pink);
+  text-align: center;
+  white-space: pre-line;
+  padding: 18px 16px;
+}
+.frame-web {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 0;
+}
+.web-bar {
+  background: var(--pink2);
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--pink);
+  font-weight: 600;
+}
+.web-dots {
+  display: flex;
+  gap: 4px;
+}
+.web-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pink);
+  opacity: 0.6;
+}
+.web-body {
+  padding: 14px 16px;
+  white-space: pre-line;
+  text-align: center;
+}
+
+.txt-pre {
+  white-space: pre-line;
+}
+
+/* Action Toolbar inside Question */
+.q-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: var(--pink3);
+  color: var(--pink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.chip-btn:hover {
+  background: var(--pink2);
+}
+.chip-btn:active {
+  transform: scale(0.96);
+}
+.chip-btn.active {
+  background: var(--pink);
+  color: #fff;
+  border-color: var(--pink);
+}
+
+/* Translation Block */
+.vi {
+  display: block;
+  color: var(--tx);
+  font-size: 14.5px;
+  font-weight: 400;
+  margin-top: 10px;
+  line-height: 1.5;
+  background: var(--pink3);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border-left: 3px solid var(--pink);
+  white-space: pre-line;
+}
+.vi:empty {
+  display: none;
+}
+.opt .vi {
+  background: rgba(230, 46, 107, 0.06);
+  color: var(--sub);
+  margin-top: 6px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+/* Options */
+.opt {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  color: inherit;
+  font: inherit;
+  font-size: 15.5px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s, border-color 0.2s, background 0.2s;
+}
+.opt:hover:not([disabled]) {
+  border-color: var(--pink);
+  background: var(--card-hover);
+}
+.opt:active:not([disabled]) {
+  transform: scale(0.985);
+}
+.opt .k {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pink2);
+  color: var(--pink);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex: none;
+  margin-top: 1px;
+}
+.opt.ok {
+  border-color: var(--ok);
+  background: var(--okbg);
+}
+.opt.ok .k {
+  background: var(--ok);
+  color: #fff;
+}
+.opt.no {
+  border-color: var(--no);
+  background: var(--nobg);
+}
+.opt.no .k {
+  background: var(--no);
+  color: #fff;
+}
+.opt[disabled] {
+  cursor: default;
+}
+
+/* Explanation & Feedback */
+.exp {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin: 8px 0 14px;
+  font-size: 15px;
+  border-left: 5px solid var(--pink);
+  box-shadow: var(--shadow-sm);
+}
+.exp.is-ok {
+  border-left-color: var(--ok);
+}
+.exp.is-no {
+  border-left-color: var(--no);
+}
+.why {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--tx);
+  white-space: pre-wrap;
+}
+
+/* Primary & Secondary Buttons */
+.btn {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--pink), #ff5c93);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 15px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(230, 46, 107, 0.28);
+  transition: transform 0.12s, opacity 0.2s;
+}
+.btn:hover {
+  opacity: 0.95;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn.alt {
+  background: var(--pink2);
+  color: var(--pink);
+  box-shadow: none;
+  margin-top: 10px;
+}
+
+.hide {
+  display: none !important;
+}
+.center {
+  text-align: center;
+}
+.note {
+  color: var(--sub);
+  font-size: 13.5px;
+  margin: 20px 6px 0;
+  line-height: 1.55;
+  background: var(--card);
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+}
+
+/* Bottom Sheet for Tips / Guide */
+.sheet {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 8, 16, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  z-index: 30;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.sheet > div {
+  background: var(--card);
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  border-radius: 24px 24px 0 0;
+  padding: 12px 22px calc(24px + env(safe-area-inset-bottom, 0px));
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.25);
+}
+.grab {
+  width: 40px;
+  height: 5px;
+  border-radius: 4px;
+  background: var(--line);
+  margin: 0 auto 12px;
+  flex: none;
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.sheet h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.sheet-body {
+  overflow-y: auto;
+  font-size: 15px;
+  line-height: 1.65;
+  padding-right: 4px;
+}
+.sheet-footer {
+  flex: none;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+}
+
+.tip-box {
+  background: var(--pink3);
+  border-left: 4px solid var(--pink);
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.tip-box b {
+  color: var(--pink);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.dots {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 10px 0 8px;
+}
+.dots i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.dots i.x {
+  background: var(--no);
+}
+
+.reset {
+  border: 0;
+  background: none;
+  color: var(--sub);
+  font: inherit;
+  font-size: 13.5px;
+  margin: 18px auto 0;
+  display: block;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<!-- Bottom Sheet Mẹo làm bài Part 1 -->
+<div class="sheet hide" id="sheet">
+  <div>
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <h3>💡 Chiến thuật làm bài Part 1</h3>
+    </div>
+    <div class="sheet-body">
+      <div class="tip-box">
+        <b>1. Tránh bẫy lặp từ giống hệt</b>
+        Đáp án chứa các từ/cụm từ giống hệt trong biển báo hoặc tin nhắn thường là <b>bẫy sai</b>. Đáp án đúng luôn dùng <b>từ đồng nghĩa hoặc cách diễn đạt tương đương</b> (paraphrase).
+      </div>
+      <div class="tip-box">
+        <b>2. Xác định rõ mục đích văn bản</b>
+        Hãy tự hỏi người viết nhắn tin/treo biển để làm gì: <i>nhắc nhở (remind), cảnh báo (warn), xin lỗi (apologise), gợi ý (suggest), hay yêu cầu (request)</i>?
+      </div>
+      <div class="tip-box">
+        <b>3. Chú ý đại từ nhân xưng (I, you, we, she, he)</b>
+        Trong tin nhắn/email, cần xác định rõ ai là người gửi (From) và ai là người nhận (To) để tránh nhầm lẫn hành động của hai nhân vật.
+      </div>
+      <div class="tip-box" style="margin-bottom:0">
+        <b>4. Từ vựng Paraphrase kinh điển trong Part 1</b>
+        • <i>fetch / collect / pick up</i> = đón ai / lấy đồ<br>
+        • <i>book in advance / reserve</i> = đặt trước<br>
+        • <i>return / take back</i> = trả lại<br>
+        • <i>staff / someone at the desk</i> = nhân viên tại quầy<br>
+        • <i>reasonable prices / doesn't charge a lot</i> = giá cả phải chăng
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn alt" style="margin-top:0" onclick="sheet.classList.add('hide')">Đã hiểu, quay lại làm bài</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dữ liệu đầy đủ 6 đề (30 câu) Part 1 trích từ Đề cương B1 -->
+<script id="d" type="application/json">{
+  "Q": [
+    {
+      "id": "p1t1q1",
+      "test": 1,
+      "tag": "Part 1 · Đề 1 · Câu 1",
+      "kind": "sms",
+      "kindLabel": "📱 Tin nhắn điện thoại",
+      "txt": "Anton,\nWhen you see your sister at the basketball match later, can you make sure she remembers that Dad's coming to fetch her instead of me? I've tried ringing, but her phone's off.\nThanks,\nMum",
+      "prompt": "What does the text say?",
+      "o": [
+        "Anton has to check his sister knows about the arrangements for getting home.",
+        "Anton should remind his sister to switch her phone back on.",
+        "Anton needs to ask his sister if she is taking part in a sports event later."
+      ],
+      "a": 0,
+      "exp": "• Mẹ nhắn Anton khi gặp chị gái ở trận bóng rổ thì nhắc chị nhớ rằng bố sẽ đến đón (Dad's coming to fetch her) thay vì mẹ.\n• Cụm 'Dad's coming to fetch her' tương đương với 'arrangements for getting home' (sắp xếp việc về nhà) → Đáp án A đúng.\n• B sai vì mẹ chỉ kể điện thoại chị tắt chứ không bảo bật lại; C sai vì không hỏi có tham gia thi đấu hay không."
+    },
+    {
+      "id": "p1t1q2",
+      "test": 1,
+      "tag": "Part 1 · Đề 1 · Câu 2",
+      "kind": "notice",
+      "kindLabel": "🎬 Áp phích quảng cáo",
+      "txt": "From the famous novel by Ben Whitham:\na film about a bear's adventures.\nFun for all the family!",
+      "prompt": "This film is...",
+      "o": [
+        "About a family of wild animals.",
+        "Not suitable for people under a certain age.",
+        "Based on a popular fiction book."
+      ],
+      "a": 2,
+      "exp": "• Văn bản ghi 'From the famous novel' (chuyển thể từ cuốn tiểu thuyết nổi tiếng) → đồng nghĩa với 'Based on a popular fiction book' (dựa trên một cuốn sách hư cấu được yêu thích) → Đáp án C đúng.\n• A sai vì phim nói về chuyến phiêu lưu của 1 chú gấu (a bear's adventures), không phải cả gia đình động vật hoang dã.\n• B sai vì 'Fun for all the family' nghĩa là phù hợp cho mọi lứa tuổi."
+    },
+    {
+      "id": "p1t1q3",
+      "test": 1,
+      "tag": "Part 1 · Đề 1 · Câu 3",
+      "kind": "email",
+      "kindLabel": "✉️ Thư điện tử (Email)",
+      "from": "Mrs Hoskins",
+      "to": "All students",
+      "txt": "Before the end of term, please return all books you have borrowed from the library, or see someone at the desk if you want to have them for the summer holiday.",
+      "prompt": "What does this message say?",
+      "o": [
+        "You must take back all the library books you have got before the summer holiday.",
+        "If there are library books you want, borrow them before the end of term.",
+        "To keep any library books for holiday reading, ask staff at the desk."
+      ],
+      "a": 2,
+      "exp": "• Thông báo nêu rõ: nếu muốn giữ sách để đọc trong kỳ nghỉ hè (have them for the summer holiday), hãy gặp người ở quầy (see someone at the desk = ask staff at the desk) → Đáp án C đúng.\n• A sai vì hạn trả là 'before the end of term' (trước khi kết thúc học kỳ) và có ngoại lệ nếu đăng ký mượn hè.\n• B sai vì email nói về việc trả/gia hạn sách đã mượn, không phải đi mượn sách mới."
+    },
+    {
+      "id": "p1t1q4",
+      "test": 1,
+      "tag": "Part 1 · Đề 1 · Câu 4",
+      "kind": "sms",
+      "kindLabel": "📱 Tin nhắn điện thoại",
+      "txt": "Tina,\nWhen you come round tonight, can you bring that earring you found outside school the other day? I think I know who it belongs to, so I'll return it.\nThanks,\nNicola",
+      "prompt": "What does Nicola want?",
+      "o": [
+        "Nicola is telling Tina to return something she was lent recently.",
+        "Nicola is hoping she can give a lost item back to its owner.",
+        "Nicola is asking for help to find a lost earring belonging to her."
+      ],
+      "a": 1,
+      "exp": "• Nicola nhờ Tina mang chiếc khuyên tai nhặt được ngoài cổng trường tới để Nicola trả lại cho chủ nhân của nó ('know who it belongs to, so I'll return it') → Đáp án B đúng.\n• A sai vì Tina nhặt được chứ không phải mượn; C sai vì chiếc khuyên tai không phải của Nicola."
+    },
+    {
+      "id": "p1t1q5",
+      "test": 1,
+      "tag": "Part 1 · Đề 1 · Câu 5",
+      "kind": "sign",
+      "kindLabel": "🚲 Biển thông báo",
+      "txt": "BIKES FOR HIRE\nAdult cycles always available\nChildren's cycles – book in advance\n8 a.m. – 9 p.m.\nOnly €20 per day",
+      "prompt": "What does the sign say?",
+      "o": [
+        "Families may not find suitable bikes for everyone unless they've reserved them.",
+        "You can always find a range of bikes for hire here.",
+        "Bikes are available for customers' use in the evening."
+      ],
+      "a": 0,
+      "exp": "• Xe đạp trẻ em phải đặt trước ('Children's cycles – book in advance'). Do đó, các gia đình có trẻ nhỏ có thể không có đủ xe phù hợp cho mọi thành viên nếu không đặt trước ('unless they've reserved them') → Đáp án A đúng.\n• B sai vì xe trẻ em không phải lúc nào cũng có sẵn; C sai vì cửa hàng đóng cửa lúc 9 giờ tối."
+    },
+    {
+      "id": "p1t2q1",
+      "test": 2,
+      "tag": "Part 1 · Đề 2 · Câu 1",
+      "kind": "sign",
+      "kindLabel": "❄️ Bảng thông báo khẩn",
+      "txt": "HEAVY SNOW EXPECTED OVERNIGHT\nTRAIN AND BUS DELAYS POSSIBLE\nCHECK WEBSITES REGULARLY -\nSOME SCHOOLS AND OFFICES MAY BE CLOSED TOMORROW",
+      "prompt": "What does the notice say?",
+      "o": [
+        "The bad weather will make a lot of public transport late tomorrow.",
+        "Snow that is falling will cause a number of problems tomorrow.",
+        "Students should watch for announcements in case they are unable to attend classes tomorrow."
+      ],
+      "a": 2,
+      "exp": "• Thông báo khuyên kiểm tra website thường xuyên vì một số trường học có thể đóng cửa ngày mai ('CHECK WEBSITES REGULARLY - SOME SCHOOLS... MAY BE CLOSED TOMORROW') → Đáp án C đúng.\n• A sai vì bản tin dùng từ 'POSSIBLE' (có thể trễ), không khẳng định chắc chắn ('will make').\n• B sai vì tuyết được dự báo rơi vào đêm nay ('EXPECTED OVERNIGHT'), chưa phải đang rơi."
+    },
+    {
+      "id": "p1t2q2",
+      "test": 2,
+      "tag": "Part 1 · Đề 2 · Câu 2",
+      "kind": "notice",
+      "kindLabel": "📚 Ghi chú bảng tin",
+      "txt": "Have you got books you've already read? Bring them to our Book Exchange on Friday - other students might enjoy them!\nMrs Jones",
+      "prompt": "What is Mrs. Jones asking students to do?",
+      "o": [
+        "Share books they no longer want with their schoolmates.",
+        "Find out from other students which books they've enjoyed.",
+        "Bring in a good book to talk about on Friday."
+      ],
+      "a": 0,
+      "exp": "• Cô Jones kêu gọi học sinh mang sách đã đọc rồi ('books you've already read') đến ngày hội trao đổi sách để các bạn khác cùng đọc → đồng nghĩa với 'Share books they no longer want with their schoolmates' → Đáp án A đúng."
+    },
+    {
+      "id": "p1t2q3",
+      "test": 2,
+      "tag": "Part 1 · Đề 2 · Câu 3",
+      "kind": "sms",
+      "kindLabel": "📱 Tin nhắn điện thoại",
+      "txt": "Billy,\nHave you got Joanna's number? I'm supposed to meet her at the cinema in 10 minutes, but Dad's driving me into town and we're in a huge traffic jam!\nThanks!\nSophie",
+      "prompt": "Why is Sophie texting Billy?",
+      "o": [
+        "Sophie wants Billy to contact Joanna and warn her about traffic problems in town.",
+        "Sophie needs to let Joanna know that she's probably going to be late.",
+        "Sophie's not sure when she's supposed to meet Joanna to see a film."
+      ],
+      "a": 1,
+      "exp": "• Sophie hỏi xin số điện thoại của Joanna vì 10 phút nữa phải gặp nhau ở rạp nhưng xe đang kẹt cứng → Sophie muốn tự liên hệ báo cho Joanna biết mình có thể đến muộn → Đáp án B đúng.\n• A sai vì Sophie xin số để tự gọi chứ không nhờ Billy nhắn hộ."
+    },
+    {
+      "id": "p1t2q4",
+      "test": 2,
+      "tag": "Part 1 · Đề 2 · Câu 4",
+      "kind": "email",
+      "kindLabel": "✉️ Thư điện tử (Email)",
+      "from": "Coach",
+      "to": "Rugby club",
+      "txt": "Just wanted to thank players in Saturday's match, and people who supported them. Remember, the other side were league winners, so all wasn't bad - but next time let's beat them!",
+      "prompt": "What is the coach doing in this message?",
+      "o": [
+        "Congratulating the team on their most recent win.",
+        "Letting the team's fans know the positive effect of their support.",
+        "Encouraging the team to play even better in a future match."
+      ],
+      "a": 2,
+      "exp": "• Huấn luyện viên động viên đội bóng rằng đối thủ là nhà vô địch giải đấu nên kết quả vừa qua không tệ, và kêu gọi 'next time let's beat them!' (lần tới hãy đánh bại họ) → Đáp án C đúng.\n• A sai vì đội đã thua trận vừa rồi ('next time let's beat them')."
+    },
+    {
+      "id": "p1t2q5",
+      "test": 2,
+      "tag": "Part 1 · Đề 2 · Câu 5",
+      "kind": "notice",
+      "kindLabel": "🍹 Thực đơn quán cà phê",
+      "txt": "Café Menu\nSee below for our regular dishes - or for today's 'specials' go inside to see the board by the counter!",
+      "prompt": "What does the notice say?",
+      "o": [
+        "We have more food available, apart from what's written on the menu.",
+        "To decide what to eat, you must go and look at the board inside.",
+        "Speak to someone at the counter when you want to order your food."
+      ],
+      "a": 0,
+      "exp": "• Ngoài các món thường ngày in trên thực đơn, quán còn có các món đặc biệt hôm nay ('today's specials') viết trên bảng bên trong → đồng nghĩa với 'We have more food available, apart from what's written on the menu' → Đáp án A đúng."
+    },
+    {
+      "id": "p1t3q1",
+      "test": 3,
+      "tag": "Part 1 · Đề 3 · Câu 1",
+      "kind": "notice",
+      "kindLabel": "🍕 Quảng cáo cửa hàng",
+      "txt": "Toni's Pizza Bar\nWant to enjoy a pizza with your friends?\nThis week only - special offers on our giant pizzas.",
+      "prompt": "What does the advertisement say?",
+      "o": [
+        "Choose which size of pizza you buy and still get a special price.",
+        "Pay less at the moment for pizzas big enough to share with other people.",
+        "The very big pizzas at Toni's are only available this week."
+      ],
+      "a": 1,
+      "exp": "• 'This week only - special offers on our giant pizzas' (Chỉ tuần này - ưu đãi đặc biệt cho pizza cỡ khổng lồ để ăn cùng bạn bè) → tương đương 'Pay less at the moment for pizzas big enough to share with other people' → Đáp án B đúng.\n• A sai vì chỉ giảm giá cỡ khổng lồ (giant); C sai vì chỉ ưu đãi giá tuần này chứ không phải chỉ bán bánh cỡ lớn tuần này."
+    },
+    {
+      "id": "p1t3q2",
+      "test": 3,
+      "tag": "Part 1 · Đề 3 · Câu 2",
+      "kind": "email",
+      "kindLabel": "✉️ Thư điện tử (Email)",
+      "from": "Mrs Walsh, head teacher",
+      "to": "All students",
+      "txt": "Lots of you have got in touch with me, with good ideas for increasing recycling around the school. I'll announce which ones we've chosen in the hall this afternoon.",
+      "prompt": "What does Mrs Walsh say in her message?",
+      "o": [
+        "Mrs. Walsh wants students to contact her with plans for recycling around the school.",
+        "Mrs. Walsh intends to let students know which of their suggestions the school will use.",
+        "Mrs. Walsh wants students to go to the hall today to help recycle rubbish."
+      ],
+      "a": 1,
+      "exp": "• Cô hiệu trưởng Walsh sẽ thông báo những ý tưởng tái chế nào được nhà trường lựa chọn ('announce which ones we've chosen') vào chiều nay → Đáp án B đúng."
+    },
+    {
+      "id": "p1t3q3",
+      "test": 3,
+      "tag": "Part 1 · Đề 3 · Câu 3",
+      "kind": "sms",
+      "kindLabel": "📱 Tin nhắn điện thoại",
+      "txt": "Tim\nI'm going to a tree-planting day tomorrow, to help the environment by increasing the number of trees. If you're interested, come along - and bring some friends, if they'd also like to help!\nSarah",
+      "prompt": "What is Sarah doing?",
+      "o": [
+        "Sarah is keen to get others involved in an environmental project she's joining.",
+        "Sarah says a tree-planting project is still short of volunteers to complete their work.",
+        "Sarah is wondering whether to take part in a project with her friend."
+      ],
+      "a": 0,
+      "exp": "• Sarah rủ Tim và bạn bè cùng tham gia ngày hội trồng cây bảo vệ môi trường mà cô ấy sắp đi ('come along - and bring some friends') → Đáp án A đúng."
+    },
+    {
+      "id": "p1t3q4",
+      "test": 3,
+      "tag": "Part 1 · Đề 3 · Câu 4",
+      "kind": "sign",
+      "kindLabel": "📖 Biển quảng cáo giảm giá",
+      "txt": "BROWN'S BOOKS\nEverything must go!\nMoving to a new location in town\nAll goods, including books, half-price this week.",
+      "prompt": "What does the sign say?",
+      "o": [
+        "This bookstore will no longer serve customers in the town after this week.",
+        "Only books are available here this week, at a reduced price.",
+        "To buy books from Brown's, find their new store in town after this week."
+      ],
+      "a": 2,
+      "exp": "• Cửa hàng chuẩn bị chuyển sang địa điểm mới trong thị trấn ('Moving to a new location in town') và giảm nửa giá tuần này. Vì vậy sau tuần này, khách hàng cần tìm đến cửa hàng mới của Brown để mua sách → Đáp án C đúng."
+    },
+    {
+      "id": "p1t3q5",
+      "test": 3,
+      "tag": "Part 1 · Đề 3 · Câu 5",
+      "kind": "sms",
+      "kindLabel": "📱 Tin nhắn điện thoại",
+      "txt": "Mum,\nAre you at work? I thought I'd put my gym kit in my room - and it's not in the washing machine either. Could it still be in your car?\nCall me?\nThanks!\nCarrie",
+      "prompt": "What does Carrie say?",
+      "o": [
+        "Carrie is asking if her mum has washed her gym kit for her.",
+        "Carrie has just remembered where she left her gym kit.",
+        "Carrie wonders if her mum has driven to work with her gym kit."
+      ],
+      "a": 2,
+      "exp": "• Carrie hỏi mẹ đang ở chỗ làm phải không ('Are you at work?') và tự hỏi liệu túi đồ tập của mình có còn nằm trong ô tô của mẹ không ('Could it still be in your car?') → Đáp án C đúng."
+    },
+    {
+      "id": "p1t4q1",
+      "test": 4,
+      "tag": "Part 1 · Đề 4 · Câu 1",
+      "kind": "sms",
+      "kindLabel": "📱 Tin nhắn điện thoại",
+      "txt": "Marta\nI won't be ready in time to catch the bus into town with you, so I'll get a lift there with Mum instead. See you at the shopping centre at about 3 p.m.\nLena",
+      "prompt": "Lena is texting Marta to...",
+      "o": [
+        "suggesting that Marta travels into town without her.",
+        "offering Marta a lift into town instead of catching the bus.",
+        "checking the time she arranged to meet Marta at the shopping centre."
+      ],
+      "a": 0,
+      "exp": "• Lena báo mình không chuẩn bị kịp để bắt xe buýt cùng Marta nên sẽ đi nhờ xe mẹ, và hẹn gặp Marta tại trung tâm thương mại lúc 3 giờ chiều → tức là bảo Marta cứ đi xe buýt vào thị trấn trước mà không cần đợi Lena → Đáp án A đúng."
+    },
+    {
+      "id": "p1t4q2",
+      "test": 4,
+      "tag": "Part 1 · Đề 4 · Câu 2",
+      "kind": "email",
+      "kindLabel": "✉️ Thư điện tử (Email)",
+      "from": "Coach",
+      "to": "Hockey team",
+      "txt": "You played well in last week's game, but we'll need extra practice before our match against Anbridge next month - they're good. So see you on Saturday, usual place, 1 p.m. - or call me.",
+      "prompt": "What is the coach doing?",
+      "o": [
+        "The coach needs team members to tell him if they're available for a match.",
+        "The coach wants to help the team improve their performance before they play again.",
+        "The coach is congratulating the netball team for winning their game last week."
+      ],
+      "a": 1,
+      "exp": "• Huấn luyện viên gọi đội tập luyện bổ sung vào thứ Bảy ('need extra practice before our match against Anbridge') để nâng cao phong độ trước trận đấu tới → Đáp án B đúng."
+    },
+    {
+      "id": "p1t4q3",
+      "test": 4,
+      "tag": "Part 1 · Đề 4 · Câu 3",
+      "kind": "notice",
+      "kindLabel": "💻 Nội quy phòng máy",
+      "txt": "Please give staff at the desk your college student number before using any of the computers in the Study Centre.",
+      "prompt": "What does the notice say?",
+      "o": [
+        "Staff at the desk will show you how to use the computers here.",
+        "These computers are reserved only for students at this college.",
+        "If you're not a college student, ask staff for permission to use a computer."
+      ],
+      "a": 1,
+      "exp": "• Yêu cầu cung cấp mã số sinh viên của trường ('college student number') trước khi dùng bất kỳ máy tính nào → chứng tỏ máy tính chỉ dành riêng cho sinh viên của trường này → Đáp án B đúng."
+    },
+    {
+      "id": "p1t4q4",
+      "test": 4,
+      "tag": "Part 1 · Đề 4 · Câu 4",
+      "kind": "sms",
+      "kindLabel": "📱 Tin nhắn điện thoại",
+      "txt": "Tom\nThe sports shop called – the one on Hatton Street. They've finally repaired your tennis racket! Will you have time to collect it, or shall I do it on my way home from work?\nMum",
+      "prompt": "What does Mum want to know?",
+      "o": [
+        "How to find the sports shop that's repaired Tom's racket.",
+        "Whether the sports shop will still be open when she finishes work.",
+        "If Tom is going to be available to pick up his racket."
+      ],
+      "a": 2,
+      "exp": "• Mẹ hỏi Tom có thời gian đi lấy vợt tennis đã sửa xong không ('Will you have time to collect it'), hay để mẹ ghé lấy trên đường đi làm về → 'collect' = 'pick up' → Đáp án C đúng."
+    },
+    {
+      "id": "p1t4q5",
+      "test": 4,
+      "tag": "Part 1 · Đề 4 · Câu 5",
+      "kind": "notice",
+      "kindLabel": "🎸 Quảng cáo cửa hàng nhạc cụ",
+      "txt": "Milton Music Store\nSecond-hand guitars and violins for sale.\nVery reasonable prices.\nNew instruments also available.\nCall: 08413 672 521",
+      "prompt": "What does the advert say?",
+      "o": [
+        "This store has more second-hand instruments available than new ones.",
+        "You can only buy instruments here that other people have already used.",
+        "This store doesn't charge a lot for instruments that aren't new."
+      ],
+      "a": 2,
+      "exp": "• 'Second-hand guitars and violins... Very reasonable prices' (Đàn cũ giá rất phải chăng) → đồng nghĩa với 'doesn't charge a lot for instruments that aren't new' → Đáp án C đúng."
+    },
+    {
+      "id": "p1t5q1",
+      "test": 5,
+      "tag": "Part 1 · Đề 5 · Câu 1",
+      "kind": "email",
+      "kindLabel": "✉️ Thư điện tử (Email)",
+      "from": "Mrs Evans",
+      "to": "All students",
+      "txt": "Could everyone involved in the school performance for parents tomorrow please meet in the hall at 4 p.m. today for the final practice?",
+      "prompt": "What does Mrs Evans want?",
+      "o": [
+        "Mrs. Evans wants to check who is taking part in the performance this afternoon.",
+        "Mrs. Evans wants everyone to practice their performance again before the audience sees it.",
+        "Mrs. Evans is letting students know that parents are coming to the practice tomorrow."
+      ],
+      "a": 1,
+      "exp": "• Cô Evans yêu cầu tất cả học sinh tham gia buổi biểu diễn cho phụ huynh vào ngày mai tập trung lúc 4h chiều nay để tổng duyệt lần cuối ('for the final practice') → Đáp án B đúng."
+    },
+    {
+      "id": "p1t5q2",
+      "test": 5,
+      "tag": "Part 1 · Đề 5 · Câu 2",
+      "kind": "sign",
+      "kindLabel": "🦆 Biển báo công viên",
+      "txt": "PLEASE DON'T FEED BREAD TO THE DUCKS!\nAVAILABLE FOR SALE INSIDE LAKE SHOP:\nSPECIAL FOOD PERMITTED FOR BIRDS",
+      "prompt": "What does the sign say?",
+      "o": [
+        "If you need bread during your visit, it's available for sale inside the shop.",
+        "Feeding the birds on the lake is not allowed unless you have special permission.",
+        "Visitors are encouraged not to give the birds anything apart from proper bird food."
+      ],
+      "a": 2,
+      "exp": "• Biển báo cấm cho vịt ăn bánh mì và thông báo có bán thức ăn chuyên dụng được phép dùng cho chim trong cửa hàng → khuyên du khách không cho chim ăn gì khác ngoài thức ăn phù hợp ('proper bird food') → Đáp án C đúng."
+    },
+    {
+      "id": "p1t5q3",
+      "test": 5,
+      "tag": "Part 1 · Đề 5 · Câu 3",
+      "kind": "sms",
+      "kindLabel": "📱 Tin nhắn điện thoại",
+      "txt": "Tim\nYour swimming coach rang - he wants to know if you're swimming tomorrow after your injury. I wasn't sure if you felt your leg was fully recovered, so can you let him know?\nMum",
+      "prompt": "What does the text say?",
+      "o": [
+        "Tim must decide whether he's well enough to swim after his injury.",
+        "Tim's mum doesn't think Tim is fit and ready to go swimming yet.",
+        "Tim needs to inform his swimming coach that he's injured his leg."
+      ],
+      "a": 0,
+      "exp": "• Mẹ nhắn Tim tự xem chân đã bình phục hoàn toàn để đi bơi ngày mai chưa và báo lại cho huấn luyện viên ('wasn't sure if you felt your leg was fully recovered, so can you let him know?') → Đáp án A đúng."
+    },
+    {
+      "id": "p1t5q4",
+      "test": 5,
+      "tag": "Part 1 · Đề 5 · Câu 4",
+      "kind": "sms",
+      "kindLabel": "📱 Tin nhắn điện thoại",
+      "txt": "Lucy\nI discovered when I got home that one of my new earrings was missing from my ear. Can you remember which shop we got them from? I'll get another pair - they weren't expensive.\nJade",
+      "prompt": "Jade wants Lucy to...",
+      "o": [
+        "tell Jade if she knows where a missing item is.",
+        "accompany Jade on a shopping trip into town.",
+        "help Jade to replace something she's lost."
+      ],
+      "a": 2,
+      "exp": "• Jade bị rơi mất một chiếc khuyên tai mới nên hỏi Lucy tên cửa hàng hôm trước hai người đã mua để đi mua đôi khác thay thế ('I'll get another pair') → giúp Jade thay thế món đồ đã mất ('replace something she's lost') → Đáp án C đúng."
+    },
+    {
+      "id": "p1t5q5",
+      "test": 5,
+      "tag": "Part 1 · Đề 5 · Câu 5",
+      "kind": "notice",
+      "kindLabel": "🎨 Thông báo lớp học",
+      "txt": "Art Room closed -\nheating problems.\nSee Mr James in Room B16 to check where your art lessons will be.",
+      "prompt": "What does the notice say?",
+      "o": [
+        "Art classes will be in Room B16 as the Art Room is too cold.",
+        "To find out which room to go to for art lessons, ask Mr. James.",
+        "Mr. James is taking all art lessons until problems in the Art Room are fixed."
+      ],
+      "a": 1,
+      "exp": "• Phòng Mỹ thuật đóng cửa vì hỏng hệ thống sưởi. Hãy gặp thầy James ở phòng B16 để biết lớp học Mỹ thuật sẽ chuyển sang phòng nào ('See Mr James in Room B16 to check where your art lessons will be') → Đáp án B đúng.\n• A sai vì B16 là nơi gặp thầy James để hỏi phòng, không phải phòng học mới."
+    },
+    {
+      "id": "p1t6q1",
+      "test": 6,
+      "tag": "Part 1 · Đề 6 · Câu 1",
+      "kind": "sms",
+      "kindLabel": "📱 Tin nhắn điện thoại",
+      "txt": "Erica,\nI've just read that novel you lent me - really enjoyed it, so I'm feeling sad I've finally finished it! Just wondering if you've got ideas for anything else I might like as much.\nKatie",
+      "prompt": "What does Katie say?",
+      "o": [
+        "Katie is upset that Erica hasn't returned the book she's borrowed.",
+        "Katie disagrees with Erica about a book they've both just read.",
+        "Katie wants some suggestions about what she could read next."
+      ],
+      "a": 2,
+      "exp": "• Katie vừa đọc xong cuốn tiểu thuyết Erica cho mượn và hỏi xem Erica có gợi ý cuốn sách nào khác hay tương tự không ('wondering if you've got ideas for anything else I might like as much') → Đáp án C đúng."
+    },
+    {
+      "id": "p1t6q2",
+      "test": 6,
+      "tag": "Part 1 · Đề 6 · Câu 2",
+      "kind": "sign",
+      "kindLabel": "🚫 Biển cấm để xe",
+      "txt": "PLEASE DO NOT LEAVE BICYCLES HERE!\nENTRANCE IN USE NIGHT AND DAY\nCYCLE PARK BEHIND BUILDING",
+      "prompt": "What does the sign say?",
+      "o": [
+        "This entrance is only for use by cyclists who need to enter the building.",
+        "You will prevent people entering and leaving if your bicycle is left here.",
+        "There is somewhere you can leave your bicycle opposite this building."
+      ],
+      "a": 1,
+      "exp": "• Cấm để xe đạp ở đây vì lối ra vào này được sử dụng cả ngày lẫn đêm ('ENTRANCE IN USE NIGHT AND DAY') → để xe ở đây sẽ cản trở người ra vào → Đáp án B đúng.\n• C sai vì bãi đỗ xe ở phía sau tòa nhà ('BEHIND BUILDING'), không phải đối diện ('opposite')."
+    },
+    {
+      "id": "p1t6q3",
+      "test": 6,
+      "tag": "Part 1 · Đề 6 · Câu 3",
+      "kind": "email",
+      "kindLabel": "✉️ Thư điện tử (Email)",
+      "from": "Mr Davidson",
+      "to": "Students",
+      "txt": "Thanks for attending the film show yesterday, and the director's interesting talk. The questions you asked him, and the lively discussion in class afterwards, showed you'd really thought about the film.",
+      "prompt": "Why is Mr Davidson contacting students?",
+      "o": [
+        "To give his opinion of the film they watched together.",
+        "To suggest that they should spend another lesson talking about the film.",
+        "To congratulate them on the way they took part in a film event."
+      ],
+      "a": 2,
+      "exp": "• Thầy Davidson cảm ơn và khen ngợi các sinh viên vì những câu hỏi hay dành cho đạo diễn cùng buổi thảo luận sôi nổi sau đó → Đáp án C đúng."
+    },
+    {
+      "id": "p1t6q4",
+      "test": 6,
+      "tag": "Part 1 · Đề 6 · Câu 4",
+      "kind": "notice",
+      "kindLabel": "⛵ Thông báo câu lạc bộ",
+      "txt": "UNDER-16s SAILING CLUB\nNow taking new members\nLimited spaces available\nClub meets every Saturday - come along!\nFees: weekly or monthly",
+      "prompt": "What does the notice say?",
+      "o": [
+        "Young people have the chance to learn some new watersports at this club.",
+        "You don't need to pay for several sessions in advance at this club.",
+        "To become a member at this club, apply by Saturday at the latest."
+      ],
+      "a": 1,
+      "exp": "• Phí tham gia có thể đóng theo tuần hoặc theo tháng ('Fees: weekly or monthly') → nghĩa là bạn không bắt buộc phải đóng tiền trước cho nhiều buổi ('don't need to pay for several sessions in advance') → Đáp án B đúng. (Lưu ý: trong tài liệu PDF gốc câu B bị dính chữ từ câu C, đã được chuẩn hóa lại đúng đề gốc Cambridge PET)."
+    },
+    {
+      "id": "p1t6q5",
+      "test": 6,
+      "tag": "Part 1 · Đề 6 · Câu 5",
+      "kind": "web",
+      "kindLabel": "🌐 Tin tức trên Website",
+      "txt": "Latest news!\nDespite previous difficulties between members, pop band Melt has just announced a concert tour later in the year.\nTickets on sale from ticket agents soon!\nWatch this website for details.",
+      "prompt": "What does the website say?",
+      "o": [
+        "To attend a Melt tour concert, check the site regularly to find out more.",
+        "You'll soon be able to buy tickets for Melt's concerts on this website.",
+        "Melt has just started touring again even though they've had problems in the band."
+      ],
+      "a": 0,
+      "exp": "• Website thông báo vé sẽ sớm bán qua các đại lý vé và khuyên người hâm mộ theo dõi trang web này để biết chi tiết ('Watch this website for details') → Đáp án A đúng.\n• B sai vì vé bán qua đại lý ('ticket agents'), không bán trực tiếp trên web này; C sai vì chuyến lưu diễn sẽ diễn ra vào cuối năm nay ('later in the year'), chưa bắt đầu."
+    }
+  ]
+}</script>
+
+<script>
+const DB = JSON.parse(document.getElementById("d").textContent);
+const Q = DB.Q;
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// Lưu trữ cục bộ an toàn (dùng prefix riêng b1p1 để không đè dữ liệu web Part 2-5)
+const ST = {
+  get(k, d) {
+    try {
+      const v = localStorage.getItem("b1p1:" + k);
+      return v ? JSON.parse(v) : d;
+    } catch (e) { return d; }
+  },
+  set(k, v) {
+    try { localStorage.setItem("b1p1:" + k, JSON.stringify(v)); } catch (e) {}
+  }
+};
+
+// Quản lý giao diện Sáng / Tối
+function applyTheme() {
+  const th = ST.get("theme", "auto");
+  if (th === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", th);
+}
+function toggleTheme() {
+  const curTh = document.documentElement.getAttribute("data-theme");
+  const isDark = curTh === "dark" || (!curTh && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const nextTh = isDark ? "light" : "dark";
+  ST.set("theme", nextTh);
+  applyTheme();
+  const btn = $("#thbtn");
+  if (btn) btn.textContent = nextTh === "dark" ? "☀️" : "🌙";
+}
+applyTheme();
+
+let cur = [], i = 0, sc = 0, wrong = [], locked = false, key = "", arm = false, res = [];
+const A = () => ST.get("ans", {});
+const day = () => new Date().toLocaleDateString("sv");
+
+function nextList() {
+  const a = A();
+  const tests = [...new Set(Q.map(q => q.test))];
+  for (const t of tests) {
+    const l = Q.filter(q => q.test === t && !(q.id in a));
+    if (l.length) return l;
+  }
+  return [];
+}
+
+function streak() {
+  const d = new Set(ST.get("days", []));
+  let n = 0, t = new Date();
+  if (!d.has(t.toLocaleDateString("sv"))) t.setDate(t.getDate() - 1);
+  while (d.has(t.toLocaleDateString("sv"))) {
+    n++;
+    t.setDate(t.getDate() - 1);
+  }
+  return n;
+}
+
+// ==========================================
+// HỆ THỐNG DỊCH SONG NGỮ ĐỘC LẬP (CLIENT-SIDE)
+// ==========================================
+async function translateText(text) {
+  if (!text || !text.trim()) return "";
+  try {
+    const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=" + encodeURIComponent(text);
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error("Network error");
+    const data = await resp.json();
+    if (Array.isArray(data) && Array.isArray(data[0])) {
+      return data[0].map(item => item[0]).join("");
+    }
+    throw new Error("Invalid format");
+  } catch (err) {
+    const url2 = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 480))}&langpair=en|vi`;
+    const resp2 = await fetch(url2);
+    const data2 = await resp2.json();
+    if (data2 && data2.responseData && data2.responseData.translatedText) {
+      return data2.responseData.translatedText;
+    }
+    throw err;
+  }
+}
+
+const trc = () => ST.get("tr", {});
+
+async function getTr(q) {
+  const cache = trc();
+  if (cache[q.id]) return cache[q.id];
+
+  // Dịch nội dung biển báo/tin nhắn và 3 phương án A, B, C song song
+  const [viTxt, ...viOpts] = await Promise.all([
+    translateText(q.txt),
+    ...q.o.map(opt => translateText(opt))
+  ]);
+
+  const resObj = { txt: viTxt, o: viOpts };
+  cache[q.id] = resObj;
+  ST.set("tr", cache);
+  return resObj;
+}
+
+async function trQ() {
+  const q = cur[i];
+  const btns = document.querySelectorAll("#trb, #trw");
+  btns.forEach(b => {
+    b.disabled = true;
+    b.innerHTML = `<span class="spinner"></span> Đang dịch...`;
+  });
+
+  try {
+    const j = await getTr(q);
+    applyTr(q, j);
+  } catch (e) {
+    btns.forEach(b => {
+      b.disabled = false;
+      b.textContent = "⚠️ Lỗi mạng, bấm thử lại";
+    });
+  }
+}
+
+function applyTr(q, j) {
+  const vtxt = $("#vtxt");
+  if (vtxt) vtxt.textContent = j.txt || "";
+  j.o.forEach((t, k) => {
+    const e = $("#vo" + k);
+    if (e) e.textContent = t;
+  });
+  const b = $("#trb");
+  if (b) {
+    b.disabled = false;
+    b.classList.add("active");
+    b.textContent = "✓ Đã dịch biển báo & đáp án";
+  }
+  if (locked) showWhy(q);
+}
+
+function showWhy(q) {
+  const e = $("#fb .exp");
+  if (!e) return;
+  e.querySelectorAll(".why").forEach(x => x.remove());
+  const w = $("#trw");
+  if (w) w.classList.add("hide");
+  const d = document.createElement("div");
+  d.className = "why";
+  d.textContent = q.exp || "";
+  e.appendChild(d);
+}
+
+// ==========================================
+// RENDER KHUNG BIỂN BÁO / TIN NHẮN / EMAIL
+// ==========================================
+function renderCardVisual(q) {
+  const safeTxt = esc(q.txt);
+  if (q.kind === "sms") {
+    return `<div class="card-frame frame-sms"><div class="txt-pre">${safeTxt}</div></div>`;
+  }
+  if (q.kind === "email") {
+    return `
+      <div class="card-frame frame-email">
+        <div class="email-bar">✉️ New Message</div>
+        <div class="email-meta">
+          <div><b>From:</b> ${esc(q.from || "")}</div>
+          <div><b>To:</b> ${esc(q.to || "")}</div>
+        </div>
+        <div class="email-body">${safeTxt}</div>
+      </div>`;
+  }
+  if (q.kind === "sign") {
+    return `<div class="card-frame frame-sign">${safeTxt}</div>`;
+  }
+  if (q.kind === "web") {
+    return `
+      <div class="card-frame frame-web">
+        <div class="web-bar">
+          <span class="web-dots"><i></i><i></i><i></i></span>
+          <span>www.music-news.co.uk</span>
+        </div>
+        <div class="web-body">${safeTxt}</div>
+      </div>`;
+  }
+  return `<div class="card-frame frame-notice">${safeTxt}</div>`;
+}
+
+// ==========================================
+// GIAO DIỆN & LUỒNG LÀM BÀI
+// ==========================================
+function home() {
+  arm = false;
+  const a = A();
+  const tot = Q.length;
+  const ok = Q.filter(q => a[q.id] === 1).length;
+  const done = Q.filter(q => q.id in a).length;
+  const pct = Math.round(ok / tot * 100);
+  const wb = Q.filter(q => a[q.id] === 0);
+  const td = ST.get("today", {});
+  const tn = td.d === day() ? td.n : 0;
+  const goal = 10;
+  const st = streak();
+  const nl = nextList();
+
+  const curTh = document.documentElement.getAttribute("data-theme");
+  const isDark = curTh === "dark" || (!curTh && window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+  const tests = [...new Set(Q.map(q => q.test))];
+
+  let h = `
+  <div class="header-bar">
+    <h1>B1 Reading · Part 1</h1>
+    <button class="theme-btn" id="thbtn" onclick="toggleTheme()" title="Đổi giao diện Sáng/Tối">${isDark ? "☀️" : "🌙"}</button>
+  </div>
+  <p class="sub">${tot} câu hỏi biển báo, tin nhắn, email & thông báo (Đề 01 – 06)</p>
+  <div class="hero">
+    <div class="ring" style="--p:${pct}"><div>${pct}%</div></div>
+    <div style="flex:1">
+      <b>Tiến trình Part 1</b>
+      <small>Đúng <b>${ok}</b>/${tot} câu · Đã làm ${done}/${tot}</small>
+      <small>🔥 Chuỗi ${st} ngày · Hôm nay ${Math.min(tn, goal)}/${goal} câu</small>
+      <div class="goal"><i style="width:${Math.min(100, tn / goal * 100)}%"></i></div>
+    </div>
+  </div>`;
+
+  h += `<div class="group">`;
+  if (nl.length) {
+    h += `<button class="row cont" onclick="start(nextList(),'cont')"><span class="ico">▶</span><span><b>Tiếp tục học</b><small>Đề ${nl[0].test} · còn ${nl.length} câu chưa làm</small></span><span class="chev" style="margin-left:auto">›</span></button>`;
+  } else {
+    h += `<div class="row"><span class="ico done">✓</span><span><b>Bạn đã hoàn thành toàn bộ Part 1!</b><small>Hãy luyện ngẫu nhiên hoặc ôn lại câu sai nhé</small></span></div>`;
+  }
+  if (wb.length) {
+    h += `<button class="row" onclick="start(Q.filter(q=>A()[q.id]===0),'wrong')"><span class="ico">↻</span><span><b>Ôn tập câu làm sai</b><small>Các câu trả lời chưa chính xác gần đây</small></span><span class="n"><span class="pill">${wb.length} câu</span></span><span class="chev">›</span></button>`;
+  }
+  h += `<button class="row" onclick="sheet.classList.remove('hide')"><span class="ico">💡</span><span><b>Mẹo làm bài & Từ vựng bẫy</b><small>Chiến thuật loại trừ đáp án sai cực nhanh</small></span><span class="chev" style="margin-left:auto">›</span></button>`;
+  h += `</div>`;
+
+  h += `<div class="gt"><span>Danh sách đề luyện tập (Part 1)</span><span>${ok}/${tot} đúng</span></div>
+  <div class="mb"><i style="width:${ok / tot * 100}%"></i></div>
+  <div class="group">
+    <button class="row" onclick="start(Q.slice().sort(()=>Math.random()-.5).slice(0,15),'mix')">
+      <span class="ico">✦</span>
+      <span><b>Luyện ngẫu nhiên 15 câu</b><small>Trộn ngẫu nhiên từ tất cả 6 đề Part 1</small></span>
+      <span class="chev" style="margin-left:auto">›</span>
+    </button>
+    <button class="row" onclick="start(Q.slice(),'all')">
+      <span class="ico">⚡</span>
+      <span><b>Làm trọn bộ 30 câu liên tiếp</b><small>Thử thách toàn bộ 6 đề từ đầu đến cuối</small></span>
+      <span class="chev" style="margin-left:auto">›</span>
+    </button>`;
+
+  for (const t of tests) {
+    const l = Q.filter(q => q.test === t);
+    const c = l.filter(q => a[q.id] === 1).length;
+    const d = l.filter(q => q.id in a).length;
+    const isFull = c === l.length;
+
+    h += `<button class="row" onclick="start(Q.filter(q=>q.test===${t}),'t${t}')">
+      <span class="ico${isFull ? " done" : ""}">${isFull ? "✓" : t}</span>
+      <span><b>Đề 0${t} · Part 1</b><small>${d ? `Đã làm ${d}/${l.length} câu` : "Chưa làm · 5 câu trắc nghiệm A–C"}</small></span>
+      <span class="n">${d ? `<span class="pill${isFull ? " ok" : ""}">${c}/${l.length} đúng</span>` : l.length + " câu"}</span>
+      <span class="chev">›</span>
+    </button>`;
+  }
+  h += `</div>`;
+
+  h += `<p class="note">💡 <b>Hướng dẫn:</b> Mỗi câu hỏi mô phỏng trực quan khung <i>tin nhắn, email, biển báo hoặc quảng cáo</i>. Bấm <b>🌐 Dịch sang tiếng Việt</b> để dịch nhanh nội dung và đáp án A–C, hoặc xem phân tích chi tiết sau khi chọn đáp án.</p>
+  <button class="reset" id="rs" onclick="resetP()">Xóa toàn bộ tiến trình học Part 1</button>`;
+
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+function resetP() {
+  if (!arm) {
+    arm = true;
+    $("#rs").textContent = "⚠️ Bấm lần nữa để xác nhận xóa dữ liệu";
+    return;
+  }
+  ST.set("ans", {});
+  ST.set("days", []);
+  ST.set("today", {});
+  home();
+}
+
+function start(list, k) {
+  cur = list;
+  key = k;
+  i = 0;
+  sc = 0;
+  wrong = [];
+  res = [];
+  show();
+}
+
+function show() {
+  const q = cur[i];
+  locked = false;
+
+  const tipBtn = `<button class="chip-btn" onclick="sheet.classList.remove('hide')">💡 Mẹo làm bài</button>`;
+  const trBtn = `<button class="chip-btn" id="trb" onclick="trQ()">🌐 Dịch sang tiếng Việt</button>`;
+
+  app.innerHTML = `
+  <div class="top">
+    <button class="back" onclick="home()">‹ Thoát</button>
+    <div class="bar"><i style="width:${(i / cur.length) * 100}%"></i></div>
+    <span class="cnt">${i + 1}/${cur.length}</span>
+  </div>
+  <div class="tag-row">
+    <span class="tag">${q.tag}</span>
+    <span class="type-badge">${q.kindLabel}</span>
+  </div>
+  <div class="q">
+    ${renderCardVisual(q)}
+    <span class="vi" id="vtxt"></span>
+    <h2>${esc(q.prompt)}</h2>
+    <div class="q-actions">
+      ${tipBtn}
+      ${trBtn}
+    </div>
+  </div>
+  ${q.o.map((o, k) => `
+    <button class="opt" onclick="pick(${k})">
+      <span class="k">${"ABC"[k]}</span>
+      <span style="flex:1">
+        <div>${esc(o)}</div>
+        <span class="vi" id="vo${k}"></span>
+      </span>
+    </button>
+  `).join("")}
+  <div id="fb"></div>`;
+
+  window.scrollTo(0, 0);
+  const t0 = trc()[q.id];
+  if (t0) applyTr(q, t0);
+}
+
+function pick(k) {
+  if (locked) return;
+  locked = true;
+  const q = cur[i];
+  const ok = k === q.a;
+
+  [...document.querySelectorAll(".opt")].forEach((x, n) => {
+    x.disabled = true;
+    if (n === q.a) x.classList.add("ok");
+    else if (n === k) x.classList.add("no");
+  });
+
+  const a = A();
+  a[q.id] = ok ? 1 : 0;
+  ST.set("ans", a);
+  const d = day(), ds = ST.get("days", []);
+  if (!ds.includes(d)) ST.set("days", ds.concat(d));
+  const td = ST.get("today", {});
+  ST.set("today", { d, n: (td.d === d ? td.n : 0) + 1 });
+
+  if (ok) sc++;
+  else wrong.push(q);
+  res.push(ok);
+
+  $("#fb").innerHTML = `
+  <div class="exp ${ok ? "is-ok" : "is-no"}">
+    <b>${ok ? "🎉 Chính xác!" : "❌ Chưa chính xác."}</b> Đáp án đúng: <b>${"ABC"[q.a]}</b>
+    <div class="why">${esc(q.exp)}</div>
+    <div style="margin-top:10px">
+      <button class="chip-btn" id="trw" onclick="trQ()">🌐 Dịch sang tiếng Việt</button>
+    </div>
+  </div>
+  <button class="btn" onclick="next()">${i + 1 < cur.length ? "Câu tiếp theo ›" : "Xem kết quả tổng kết"}</button>`;
+
+  const tc = trc()[q.id];
+  if (tc) {
+    const w = $("#trw");
+    if (w) w.classList.add("hide");
+  }
+  $("#fb").scrollIntoView({ behavior: "smooth", block: "end" });
+}
+
+function next() {
+  i++;
+  i < cur.length ? show() : end();
+}
+
+function end() {
+  const p = Math.round(sc / cur.length * 100);
+  const a = A();
+  const ok = Q.filter(q => a[q.id] === 1).length;
+  const nl = nextList();
+
+  app.innerHTML = `
+  <div class="center">
+    <h1>${p >= 80 ? "Xuất sắc! 🎉" : p >= 50 ? "Khá tốt! 👍" : "Cố lên nhé! 💪"}</h1>
+    <p class="sub">Bạn trả lời đúng <b>${sc}/${cur.length}</b> câu</p>
+    <div class="ring" style="--p:${p}"><div>${p}%</div></div>
+    <div class="dots">${res.map(r => `<i class="${r ? "" : "x"}"></i>`).join("")}</div>
+    <p class="sub" style="margin-top:12px">Tổng tiến trình Part 1: <b>${ok}/${Q.length}</b> câu đã đúng</p>
+  </div>
+  ${wrong.length ? `<button class="btn" onclick="start(wrong.slice(),'redo')">↻ Làm lại ${wrong.length} câu sai</button>` : ""}
+  ${nl.length ? `<button class="btn alt" onclick="start(nextList(),'cont')">▶ Học tiếp (Đề 0${nl[0].test})</button>` : ""}
+  <button class="btn alt" onclick="home()">🏠 Về màn hình chính</button>`;
+  window.scrollTo(0, 0);
+}
+
+sheet.addEventListener("click", e => {
+  if (e.target === sheet) sheet.classList.add("hide");
+});
+
+home();
+</script>
+</body>
+</html>
